@@ -7,6 +7,7 @@ defmodule CoffeeDistanceWeb.Router do
 
   scope "/api", CoffeeDistanceWeb do
     pipe_through :api
+    get "/closest", DistanceController, :closest
   end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
