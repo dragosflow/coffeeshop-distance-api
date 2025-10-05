@@ -15,6 +15,7 @@ defmodule CoffeeDistance.Application do
       # {CoffeeDistance.Worker, arg},
       # Start to serve requests, typically the last entry
       CoffeeDistanceWeb.Endpoint,
+      {CoffeeDistance.CoffeeShops.Cache, []}
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html
