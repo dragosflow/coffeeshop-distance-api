@@ -11,6 +11,8 @@ defmodule CoffeeDistance.CoffeeShops.Cache do
 
   def set_data(data), do: GenServer.cast(__MODULE__, {:set, data})
 
+  def clear_data, do: GenServer.cast(__MODULE__, :clear)
+
   @impl true
   def handle_call(:get, _from, state) do
     stale? = case state.last_fetched do
@@ -28,6 +30,11 @@ defmodule CoffeeDistance.CoffeeShops.Cache do
   @impl true
   def handle_cast({:set, data}, _state) do
     {:noreply, %{data: data, last_fetched: DateTime.utc_now()}}
+  end
+
+  @impl true
+  def handle_cast(:clear, _state) do
+    {:noreply, %{data: nil, last_fetched: nil}}
   end
 
 end

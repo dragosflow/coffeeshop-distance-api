@@ -20,7 +20,7 @@ defmodule CoffeeDistance.CoffeeShops do
   end
 
   defp fetch_and_cache do
-    case Req.get(@csv_url, redirect: true, decode_body: false) do
+    case CoffeeDistance.HTTPClient.get(@csv_url) do
       {:ok, %Req.Response{status: 200, body: body}} ->
         parsed = Parser.parse(body)
         Cache.set_data(parsed)
@@ -29,4 +29,5 @@ defmodule CoffeeDistance.CoffeeShops do
         []
     end
   end
+
 end
