@@ -1,5 +1,5 @@
 defmodule CoffeeDistanceWeb.ErrorJSONTest do
-  use CoffeeDistanceWeb.ConnCase, async: true
+  use ExUnit.Case
 
   test "renders 404" do
     assert CoffeeDistanceWeb.ErrorJSON.render("404.json", %{}) == %{errors: %{detail: "Not Found"}}
